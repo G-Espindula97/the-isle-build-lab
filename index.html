@@ -160,6 +160,7 @@ footer.site{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);di
 /* PRIMORD: botoes e opcoes selecionadas em degrade vermelho */
 .btn.primary,.fab-summary,.preset-grid .btn.active,.slots button.active,.filters button.active,.type-filters button.active{background:linear-gradient(180deg,var(--red1),var(--red2));border-color:var(--red1);color:#FFF5F5}
 .preset-grid .btn.active small{color:#FFF5F5}
+.badge.prov{color:var(--gold);border-color:rgba(254,183,0,.45);background:rgba(254,183,0,.1)}.badge[hidden]{display:none}
 </style></head><body>
 <div class="login" id="login"><div class="panel login-card"><div class="logo">🦖</div><div class="eyebrow">The Isle: Evrima</div><h1><span class="brand">PRIMORD</span> Build Lab</h1><p>Digite seu nick para entrar e guardar suas builds.</p><input id="nickInput" maxlength="20" placeholder="Seu nick" autocomplete="off" aria-label="Seu nick"><div class="login-err" id="loginErr" role="alert"></div><button class="btn primary" id="loginBtn">Entrar</button><div class="login-note">Sem senha e sem cadastro: o nick e as builds ficam salvos só neste navegador. Nada é enviado a servidores.</div></div></div>
 <button class="fab-summary" id="fabSummary" disabled style="display:none">★ Ver resumo da build</button>
@@ -176,7 +177,7 @@ footer.site{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);di
  </div>
 </div>
 <main>
-<header class="hero"><div><div class="eyebrow">The Isle: Evrima • Patch 0.21+ Gateway</div><h1><span class="brand">PRIMORD</span> Build Lab</h1><p>Monte sua build, compare estilos e consulte os dados precisos do auge (Elder Prime • 87,5%).</p></div><div class="hero-r"><div class="version">22 espécies • 5 modelos • Elder Prime (87,5%)</div><div class="userbar" id="userBar" hidden>Jogador: <b id="userName"></b><button class="btn" id="myBuildsBtn">★ Minhas builds (<span id="mbCount">0</span>)</button><button class="btn" id="logoutBtn">Sair</button></div></div></header>
+<header class="hero"><div><div class="eyebrow">The Isle: Evrima • Patch 0.22+ Gateway</div><h1><span class="brand">PRIMORD</span> Build Lab</h1><p>Monte sua build, compare estilos e consulte os dados precisos do auge (Elder Prime • 87,5%).</p></div><div class="hero-r"><div class="version">23 espécies • 5 modelos • Elder Prime (87,5%)</div><div class="userbar" id="userBar" hidden>Jogador: <b id="userName"></b><button class="btn" id="myBuildsBtn">★ Minhas builds (<span id="mbCount">0</span>)</button><button class="btn" id="logoutBtn">Sair</button></div></div></header>
 <div class="layout" id="editorView">
 <aside class="panel">
 <h2>Seu dinossauro</h2>
@@ -202,9 +203,9 @@ footer.site{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);di
 <div id="priorityBox" hidden><h2>Priorizar o quê?</h2><div class="priority-list" id="priorityList"></div><p class="dist" id="distText"></p></div>
 <div class="actions"><button class="btn" id="standard">Voltar à recomendada</button><button class="btn" id="clear">Limpar seleção</button><button class="btn primary" id="showSummary" disabled>Mostrar resumo da build</button></div>
 <div class="grade"><small id="gradeTitle">PERFIL ATUAL DA BUILD</small><br><strong id="grade">Padrão</strong><p id="gradeText" style="margin:0">Build recomendada para a espécie.</p></div>
-<p class="hint">No The Isle: Evrima (0.21+), o dinossauro atinge a fase Adulta em 75% e alcança o <b>auge absoluto (Elder Prime) em 87,5%</b> de crescimento. Você pode combinar até 3 modelos e priorizar um estilo.</p>
+<p class="hint">No The Isle: Evrima (0.22+), o dinossauro atinge a fase Adulta em 75% e alcança o <b>auge absoluto (Elder Prime) em 87,5%</b> de crescimento. Você pode combinar até 3 modelos e priorizar um estilo.</p>
 </aside>
-<div class="rightcol"><section class="panel stage"><div class="stage-info"><div><div class="badge-group"><span class="badge" id="stBadge"></span><span class="badge prime">Elder Prime • 87,5%</span></div><h2 id="stName"></h2><p id="stRole"></p></div><div class="chips" id="stChips"></div></div><div class="scene" id="scene"></div></section>
+<div class="rightcol"><section class="panel stage"><div class="stage-info"><div><div class="badge-group"><span class="badge" id="stBadge"></span><span class="badge prime">Elder Prime • 87,5%</span><span class="badge prov" id="stProv" hidden title="Espécie nova: números aproximados até os guias publicarem os dados oficiais">⚠ Dados provisórios</span></div><h2 id="stName"></h2><p id="stRole"></p></div><div class="chips" id="stChips"></div></div><div class="scene" id="scene"></div></section>
 <section class="panel">
 <div class="sectionhead"><div><h2 style="margin:0">Editor de mutações</h2><p id="speciesInfo" style="margin:4px 0">Escolha um dinossauro.</p></div><div class="count" id="count">0 / 4</div></div>
 <div class="field" style="display:flex;gap:8px;align-items:center">
@@ -230,7 +231,7 @@ footer.site{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);di
  <p class="save-msg" id="mbMsg" role="status"></p>
  <div class="mb-grid" id="mbList"></div>
 </section>
-<footer class="site"><span>Criado por <b>Espindula</b> • © 2026 • Todos os direitos reservados.</span><span>Projeto de fã, sem afiliação com The Isle: Evrima ou Afterthought Studios. Dados sincronizados com o Patch 0.21+ (Evrima Quick Guide, The Isle Info, XGamingServer). Valores do auge representam o Elder Prime a 87,5% de crescimento.</span><span class="privacy-line"><b>Privacidade (LGPD):</b> o PRIMORD Build Lab não tem cadastro nem servidor e não coleta dados. Seu nick e suas builds ficam salvos só neste navegador (localStorage). As fontes (Google Fonts) e as imagens dos dinossauros (theisle.info) são carregadas desses sites, que recebem seu endereço IP. <button type="button" class="privacy-clear" id="privacyClear">Apagar meus dados deste navegador</button></span></footer>
+<footer class="site"><span>Criado por <b>Espindula</b> • © 2026 • Todos os direitos reservados.</span><span>Projeto de fã, sem afiliação com The Isle: Evrima ou Afterthought Studios. Dados sincronizados com o Patch 0.22+ (Evrima Quick Guide, The Isle Info, XGamingServer). Valores do auge representam o Elder Prime a 87,5% de crescimento.</span><span class="privacy-line"><b>Privacidade (LGPD):</b> o PRIMORD Build Lab não tem cadastro nem servidor e não coleta dados. Seu nick e suas builds ficam salvos só neste navegador (localStorage). As fontes (Google Fonts) e as imagens dos dinossauros (theisle.info) são carregadas desses sites, que recebem seu endereço IP. <button type="button" class="privacy-clear" id="privacyClear">Apagar meus dados deste navegador</button></span></footer>
 </main>
 <script>
 const species=[
@@ -240,6 +241,7 @@ const species=[
 ["Diabloceratops","Herbívoro","Defensor de investida","defender tank charge"],
 ["Dryosaurus","Herbívoro","Forrageador evasivo","evasive speed scout"],
 ["Gallimimus","Onívoro","Batedor veloz de bando","speed scout evasive"],
+["Oviraptor","Onívoro","Ladrão de ovos ágil","speed scout evasive bleed"],
 ["Herrerasaurus","Carnívoro","Emboscador vertical","ambush climb bleed"],
 ["Hypsilophodon","Herbívoro","Batedor evasivo","evasive scout acid"],
 ["Kentrosaurus","Herbívoro","Defensor espinhoso","defender bleed control"],
@@ -444,6 +446,7 @@ const DATA={
 "Diabloceratops":[6.0,3900,37.8,"qd","h2",5.5,3000,34.2],
 "Dryosaurus":[3.4,185,50.4,"th","",3.0,130,45.0],
 "Gallimimus":[6.1,560,54.0,"th","",6.0,535,46.8],
+"Oviraptor":[2.0,90,32.9,"th","",1.9,90,32.0],
 "Hypsilophodon":[1.9,23,39.6,"th","",1.8,20,39.6],
 "Kentrosaurus":[5.7,2200,39.6,"qd","sp",5.5,1950,39.6],
 "Maiasaura":[10.2,5300,40.1,"qd","",9.0,3700,42.3],
@@ -475,7 +478,9 @@ function dinoShape(sh,f){
  return g;
 }
 const SPECIES_IMG={Allosaurus:'allo.jpg',Austroraptor:'austro.webp',Beipiaosaurus:'Beipiaosaurus.jpg',Carnotaurus:'The_isle_carnotaurus_new_2020.webp',Ceratosaurus:'Ceratosaurus_The_Isle.webp',Deinosuchus:'deinosucus.jpg',Dilophosaurus:'Dilophosaurus.webp',Herrerasaurus:'Herrerasaurus.webp',Omniraptor:'omniraptor.webp',Pteranodon:'pteranodon.webp',Troodon:'Troodon_The_Isle.webp',Tyrannosaurus:'Tyrannosaurus.webp',Diabloceratops:'diablo.png',Dryosaurus:'dryosaurus.webp',Gallimimus:'Gallimimus.webp',Hypsilophodon:'Hypsilophodon_The_Isle.webp',Kentrosaurus:'The_isle_kentrosaurus.webp',Maiasaura:'mai.png',Pachycephalosaurus:'Pachycephalosaurus.webp',Stegosaurus:'The_isle_stegosaurus_new_2020.webp',Tenontosaurus:'Tenontosaurus.webp',Triceratops:'triceratops.png'};
+const PROVISIONAL=["Oviraptor"];
 const LORE={
+Oviraptor:['O Ladrão de Ninhos','Chegou no patch 0.22.157. Fareja ninhos e filhotes de longe, carrega ovos nas garras sem deixar de atacar e responde com garradas que causam sangramento. Forrageia e cava como o Gallimimus e anda em bandos de até 12. Números provisórios: os guias ainda não publicaram os dados oficiais.','Furtivo e oportunista','Roubo de ovos e garras que sangram'],
 Tyrannosaurus:['O Rei Tirano','Predador de topo das grandes planícies, reconhecido pelo corpo robusto, pescoço musculoso e uma mordida capaz de decidir confrontos em poucos golpes.','Territorial e dominante','Mordida pesada e pressão frontal'],
 Allosaurus:['O Caçador das Planícies','Um predador versátil que combina velocidade, alcance e ataques repetidos. Seu estilo favorece a perseguição curta e a pressão constante sobre presas feridas.','Móvel e oportunista','Sangramento e perseguição'],
 Carnotaurus:['O Touro Carnívoro','Construído para arrancadas explosivas, o Carnotaurus usa velocidade e impacto para encurtar distâncias antes que a presa consiga reagir.','Agressivo e veloz','Investidas e perseguição'],
@@ -492,7 +497,7 @@ const DATA_MAX={len:0,wt:0,spd:0};
 function sceneSVG(u){
  const s=sp(),d=DATA[s[0]];if(!d)return''; const [L,W,S,sh,f]=d, lore=LORE[s[0]]||DEFAULT_LORE,realImg=SPECIES_IMG[s[0]];
  const col={"Carnívoro":"#d98a63","Herbívoro":"#a8cf78","Onívoro":"#82b9d6"}[s[1]]||'#a8cf78';
- return `<div class="field-dossier"><div class="dossier-art"><div class="dossier-kicker">ARQUIVO DE CAMPO • EVRIMA 0.21+</div><img class="dino-real-art" src="https://www.theisle.info/${realImg}" alt="${s[0]}" onerror="this.style.opacity='0'"><div class="dossier-stamp">ELDER PRIME<br><b>87,5%</b></div></div><div class="dossier-copy"><div class="dossier-type">${s[1]} • ${s[2]}</div><h3>${s[0]}</h3><h4>${lore[0]}</h4><p>${lore[1]}</p><div class="dossier-tags"><span>${lore[2]}</span><span>${lore[3]}</span></div><div class="dossier-stats"><div><small>Peso</small><b>${W.toLocaleString('pt-BR')} kg</b></div><div><small>Comprimento</small><b>${L.toLocaleString('pt-BR')} m</b></div><div><small>Velocidade</small><b>${S.toLocaleString('pt-BR')} km/h</b></div></div></div></div>`;
+ return `<div class="field-dossier"><div class="dossier-art"><div class="dossier-kicker">ARQUIVO DE CAMPO • EVRIMA 0.22+</div><img class="dino-real-art" src="https://www.theisle.info/${realImg}" alt="${s[0]}" onerror="this.style.opacity='0'"><div class="dossier-stamp">ELDER PRIME<br><b>87,5%</b></div></div><div class="dossier-copy"><div class="dossier-type">${s[1]} • ${s[2]}</div><h3>${s[0]}</h3><h4>${lore[0]}</h4><p>${lore[1]}</p><div class="dossier-tags"><span>${lore[2]}</span><span>${lore[3]}</span></div><div class="dossier-stats"><div><small>Peso</small><b>${W.toLocaleString('pt-BR')} kg</b></div><div><small>Comprimento</small><b>${L.toLocaleString('pt-BR')} m</b></div><div><small>Velocidade</small><b>${S.toLocaleString('pt-BR')} km/h</b></div></div></div></div>`;
 }
 let lastSp=null;
 function drawStage(){
@@ -507,7 +512,7 @@ function drawStage(){
 }
 function doDrawStage(s,d,c,fm,animate){
  $("#scene").innerHTML=sceneSVG("a");
- $("#stName").textContent=s[0];$("#stRole").textContent=s[2];$("#stBadge").textContent=s[1];$("#stBadge").style.color=c;
+ $("#stName").textContent=s[0];$("#stRole").textContent=s[2];$("#stBadge").textContent=s[1];$("#stProv").hidden=!PROVISIONAL.includes(s[0]);$("#stBadge").style.color=c;
  const [L_prime,W_prime,S_prime,,,L_base,W_base,S_base]=d;
  const weightMult=((W_prime/W_base - 1)*100).toFixed(0);
  const multSign=weightMult>=0?`+${weightMult}%`:`${weightMult}%`;
@@ -516,7 +521,7 @@ function doDrawStage(s,d,c,fm,animate){
   <div class="chip"><small>Peso Elder Prime</small><strong>${fm(W_prime)} kg</strong><span>Adulto: ${fm(W_base)} kg (${multSign})</span><div class="chip-bar"><span style="width:${(W_prime/DATA_MAX.wt*100).toFixed(1)}%"></span></div></div>
   <div class="chip"><small>Velocidade Prime</small><strong>${fm(S_prime)} km/h</strong><span>Adulto (75%): ${fm(S_base)} km/h</span><div class="chip-bar"><span style="background:var(--blue);width:${(S_prime/DATA_MAX.spd*100).toFixed(1)}%"></span></div></div>
   <div class="chip"><small>Escala do modelo</small><strong>${fm(L_prime)} m</strong><span>Comprimento no auge Prime</span></div>
-  <div class="chip"><small>Pico de Crescimento</small><strong>87,5%</strong><span>Máx. no jogo (Evrima 0.21+)</span></div>
+  <div class="chip"><small>Pico de Crescimento</small><strong>87,5%</strong><span>Máx. no jogo (Evrima 0.22+)</span></div>
   <div class="chip"><small>Status de Vida</small><strong>Elder Prime</strong><span>Auge antes da velhice</span></div>
  `;
  if(animate){
@@ -591,7 +596,8 @@ Stegosaurus:["Cellular Regeneration","Epidermal Fibrosis","Osteosclerosis","Truc
 Tenontosaurus:["Cellular Regeneration","Truculency","Hypervigilance","Epidermal Fibrosis","Osteosclerosis","Tactile Endurance","Reinforced Tendons","Congenital Hypoalgesia"],
 Triceratops:["Cellular Regeneration","Truculency","Hypervigilance","Epidermal Fibrosis","Osteosclerosis","Congenital Hypoalgesia","Tactile Endurance","Efficient Digestion"],
 Beipiaosaurus:["Cellular Regeneration","Hydrodynamic","Increased Inspiratory Capacity","Submerged Optical Retention","Wader","Hypervigilance","Xerocole Adaptation","Enlarged Meniscus"],
-Gallimimus:["Cellular Regeneration","Hypervigilance","Reinforced Tendons","Multichambered Lungs","Efficient Digestion","Photosynthetic Regeneration","Xerocole Adaptation","Sustained Hydratation"]
+Gallimimus:["Cellular Regeneration","Hypervigilance","Reinforced Tendons","Multichambered Lungs","Efficient Digestion","Photosynthetic Regeneration","Xerocole Adaptation","Sustained Hydratation"],
+Oviraptor:["Cellular Regeneration","Hypervigilance","Reinforced Tendons","Multichambered Lungs","Efficient Digestion","Featherweight","Enlarged Meniscus","Sustained Hydratation"]
 };
 const INCOMPATIBLE={
 Allosaurus:["Reinforced Tendons","Enlarged Meniscus","Hydrodynamic","Submerged Optical Retention","Wader"],
@@ -602,6 +608,7 @@ Deinosuchus:["Reinforced Tendons","Featherweight","Augmented Tapetum"],
 Pteranodon:["Osteophagic","Truculency","Osteosclerosis","Wader"],
 Dryosaurus:["Hemomania","Accelerated Prey Drive","Osteophagic","Canibalistic"],
 Gallimimus:["Hemomania","Accelerated Prey Drive","Osteophagic","Canibalistic"],
+Oviraptor:["Hemomania","Accelerated Prey Drive","Osteophagic","Canibalistic"],
 Hypsilophodon:["Hemomania","Accelerated Prey Drive","Osteophagic","Canibalistic"],
 Beipiaosaurus:["Hemomania","Accelerated Prey Drive","Osteophagic","Canibalistic"],
 Triceratops:["Reinforced Tendons","Hydrodynamic","Submerged Optical Retention","Augmented Tapetum"],
@@ -613,14 +620,14 @@ Tenontosaurus:["Reinforced Tendons","Hydrodynamic","Submerged Optical Retention"
 };
 const WATER_SP=["Deinosuchus","Austroraptor","Beipiaosaurus"];
 const NIGHT_SP=["Dilophosaurus","Troodon"];
-const AGILE_SP=["Herrerasaurus","Pteranodon","Dryosaurus","Hypsilophodon","Troodon","Beipiaosaurus","Gallimimus","Omniraptor","Pachycephalosaurus"];
-const SPRINT_SP=["Carnotaurus","Omniraptor","Gallimimus","Dryosaurus","Pachycephalosaurus","Herrerasaurus","Dilophosaurus","Troodon","Allosaurus","Austroraptor","Tenontosaurus","Hypsilophodon"];
+const AGILE_SP=["Herrerasaurus","Pteranodon","Dryosaurus","Hypsilophodon","Troodon","Beipiaosaurus","Gallimimus","Omniraptor","Pachycephalosaurus","Oviraptor"];
+const SPRINT_SP=["Carnotaurus","Omniraptor","Gallimimus","Dryosaurus","Pachycephalosaurus","Herrerasaurus","Dilophosaurus","Troodon","Allosaurus","Austroraptor","Tenontosaurus","Hypsilophodon","Oviraptor"];
 const FIT={
  "Increased Inspiratory Capacity":WATER_SP,"Hydrodynamic":WATER_SP,"Submerged Optical Retention":WATER_SP,"Wader":WATER_SP,
  "Augmented Tapetum":NIGHT_SP,"Nocturnal":NIGHT_SP,
  "Reinforced Tendons":AGILE_SP,
- "Enlarged Meniscus":["Herrerasaurus","Pteranodon","Hypsilophodon","Dryosaurus","Troodon","Beipiaosaurus"],
- "Featherweight":["Herrerasaurus","Troodon","Pteranodon","Dryosaurus","Hypsilophodon","Omniraptor","Gallimimus","Dilophosaurus"],
+ "Enlarged Meniscus":["Herrerasaurus","Pteranodon","Hypsilophodon","Dryosaurus","Troodon","Beipiaosaurus","Oviraptor"],
+ "Featherweight":["Herrerasaurus","Troodon","Pteranodon","Dryosaurus","Hypsilophodon","Omniraptor","Gallimimus","Dilophosaurus","Oviraptor"],
  "Multichambered Lungs":SPRINT_SP,
  "Hypermetabolic Inanition":["Tyrannosaurus","Allosaurus","Carnotaurus","Ceratosaurus"],
  "Heightened Ghrelin":["Tyrannosaurus","Ceratosaurus","Deinosuchus","Allosaurus","Stegosaurus","Triceratops","Maiasaura","Diabloceratops"],

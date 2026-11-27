@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Isle Evrima | Build Lab v22</title>
+<title>PRIMORD Build Lab v22 | The Isle Evrima</title>
 <meta name="description" content="Planeje sua build de mutações para The Isle Evrima. Compare builds, veja porcentagens reais por estágio e compartilhe com amigos. Gratuito, sem cadastro.">
 <meta name="keywords" content="the isle evrima, build lab, mutações, mutations, dinosaur build, allosaurus, tyrannosaurus, triceratops, pteranodon, evrima guide">
-<meta name="author" content="The Isle Build Lab">
+<meta name="author" content="Espindula (DVLA)">
 <meta name="robots" content="index, follow">
 <!-- Open Graph (WhatsApp, Discord, Twitter) -->
-<meta property="og:title" content="The Isle Evrima — Build Lab">
+<meta property="og:title" content="PRIMORD Build Lab — The Isle Evrima">
 <meta property="og:description" content="Planeje e compartilhe suas builds de mutações para The Isle Evrima. Compare builds lado a lado com efeitos reais.">
 <meta property="og:image" content="https://www.theisle.info/images/dinos/tyrannosaurus.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Isle Evrima — Build Lab">
+<meta name="twitter:title" content="PRIMORD Build Lab — The Isle Evrima">
 <meta name="twitter:description" content="Planeje e compartilhe suas builds de mutações para The Isle Evrima.">
 <meta name="twitter:image" content="https://www.theisle.info/images/dinos/tyrannosaurus.jpg">
 <!-- Favicon SVG inline -->
@@ -156,11 +156,12 @@ footer.site{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);di
 .cmp-legend{font-size:12px;color:var(--muted);margin-top:4px;margin-bottom:16px}
 .cmp-close{margin-top:4px}
 @media(max-width:600px){.cmp-selects,.cmp-cols,.cmp-diff-row{grid-template-columns:1fr}}
+.brand{display:block;font-size:.42em;letter-spacing:.32em;color:var(--green);font-weight:800;margin-bottom:2px}
 /* PRIMORD: botoes e opcoes selecionadas em degrade vermelho */
 .btn.primary,.fab-summary,.preset-grid .btn.active,.slots button.active,.filters button.active,.type-filters button.active{background:linear-gradient(180deg,var(--red1),var(--red2));border-color:var(--red1);color:#FFF5F5}
 .preset-grid .btn.active small{color:#FFF5F5}
 </style></head><body>
-<div class="login" id="login"><div class="panel login-card"><div class="logo">🦖</div><div class="eyebrow">The Isle: Evrima</div><h1>Build Lab</h1><p>Digite seu nick para entrar e guardar suas builds.</p><input id="nickInput" maxlength="20" placeholder="Seu nick" autocomplete="off" aria-label="Seu nick"><div class="login-err" id="loginErr" role="alert"></div><button class="btn primary" id="loginBtn">Entrar</button><div class="login-note">Sem senha e sem cadastro: o nick e as builds ficam salvos só neste navegador. Nada é enviado a servidores.</div></div></div>
+<div class="login" id="login"><div class="panel login-card"><div class="logo">🦖</div><div class="eyebrow">The Isle: Evrima</div><h1><span class="brand">PRIMORD</span> Build Lab</h1><p>Digite seu nick para entrar e guardar suas builds.</p><input id="nickInput" maxlength="20" placeholder="Seu nick" autocomplete="off" aria-label="Seu nick"><div class="login-err" id="loginErr" role="alert"></div><button class="btn primary" id="loginBtn">Entrar</button><div class="login-note">Sem senha e sem cadastro: o nick e as builds ficam salvos só neste navegador. Nada é enviado a servidores.</div></div></div>
 <button class="fab-summary" id="fabSummary" disabled style="display:none">★ Ver resumo da build</button>
 <!-- Modal de comparação -->
 <div class="cmp-modal hidden" id="cmpModal">
@@ -175,7 +176,7 @@ footer.site{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);di
  </div>
 </div>
 <main>
-<header class="hero"><div><div class="eyebrow">The Isle: Evrima • Patch 0.21+ Gateway</div><h1>Build Lab v22</h1><p>Monte sua build, compare estilos e consulte os dados precisos do auge (Elder Prime • 87,5%).</p></div><div class="hero-r"><div class="version">22 espécies • 5 modelos • Elder Prime (87,5%)</div><div class="userbar" id="userBar" hidden>Jogador: <b id="userName"></b><button class="btn" id="myBuildsBtn">★ Minhas builds (<span id="mbCount">0</span>)</button><button class="btn" id="logoutBtn">Sair</button></div></div></header>
+<header class="hero"><div><div class="eyebrow">The Isle: Evrima • Patch 0.21+ Gateway</div><h1><span class="brand">PRIMORD</span> Build Lab</h1><p>Monte sua build, compare estilos e consulte os dados precisos do auge (Elder Prime • 87,5%).</p></div><div class="hero-r"><div class="version">22 espécies • 5 modelos • Elder Prime (87,5%)</div><div class="userbar" id="userBar" hidden>Jogador: <b id="userName"></b><button class="btn" id="myBuildsBtn">★ Minhas builds (<span id="mbCount">0</span>)</button><button class="btn" id="logoutBtn">Sair</button></div></div></header>
 <div class="layout" id="editorView">
 <aside class="panel">
 <h2>Seu dinossauro</h2>
@@ -229,7 +230,7 @@ footer.site{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);di
  <p class="save-msg" id="mbMsg" role="status"></p>
  <div class="mb-grid" id="mbList"></div>
 </section>
-<footer class="site"><span>Criado por <b>Espindula</b> • © 2026 • Todos os direitos reservados.</span><span>Projeto de fã, sem afiliação com The Isle: Evrima ou Afterthought Studios. Dados sincronizados com o Patch 0.21+ (Evrima Quick Guide, The Isle Info, XGamingServer). Valores do auge representam o Elder Prime a 87,5% de crescimento.</span><span class="privacy-line"><b>Privacidade (LGPD):</b> o Build Lab não tem cadastro nem servidor e não coleta dados. Seu nick e suas builds ficam salvos só neste navegador (localStorage). As fontes (Google Fonts) e as imagens dos dinossauros (theisle.info) são carregadas desses sites, que recebem seu endereço IP. <button type="button" class="privacy-clear" id="privacyClear">Apagar meus dados deste navegador</button></span></footer>
+<footer class="site"><span>Criado por <b>Espindula</b> • © 2026 • Todos os direitos reservados.</span><span>Projeto de fã, sem afiliação com The Isle: Evrima ou Afterthought Studios. Dados sincronizados com o Patch 0.21+ (Evrima Quick Guide, The Isle Info, XGamingServer). Valores do auge representam o Elder Prime a 87,5% de crescimento.</span><span class="privacy-line"><b>Privacidade (LGPD):</b> o PRIMORD Build Lab não tem cadastro nem servidor e não coleta dados. Seu nick e suas builds ficam salvos só neste navegador (localStorage). As fontes (Google Fonts) e as imagens dos dinossauros (theisle.info) são carregadas desses sites, que recebem seu endereço IP. <button type="button" class="privacy-clear" id="privacyClear">Apagar meus dados deste navegador</button></span></footer>
 </main>
 <script>
 const species=[
@@ -527,7 +528,7 @@ function doDrawStage(s,d,c,fm,animate){
 function profLabel(){return mode==="custom"?"Combinada — "+distText(distribution(models,prioList)):MODE_NAMES[mode]||"Personalizada"}
 function summaryText(){
  const s=sp(),d=DATA[s[0]],fm=n=>n.toLocaleString("pt-BR");
- return `${s[0]} — ${s[1]} (${s[2]})\nElder Prime (Auge em 87,5%): ${fm(d[1])} kg • ${fm(d[0])} m • ${fm(d[2])} km/h (Adulto 75%: ${fm(d[6])} kg)\nPerfil: ${profLabel()}\nMutações (${selected.length}/${slots}):\n`+selected.map((n,i)=>`${i+1}. ${n} — ${M.find(m=>m[0]===n)[2]}`).join("\n")+"\n\nThe Isle Build Lab v22";
+ return `${s[0]} — ${s[1]} (${s[2]})\nElder Prime (Auge em 87,5%): ${fm(d[1])} kg • ${fm(d[0])} m • ${fm(d[2])} km/h (Adulto 75%: ${fm(d[6])} kg)\nPerfil: ${profLabel()}\nMutações (${selected.length}/${slots}):\n`+selected.map((n,i)=>`${i+1}. ${n} — ${M.find(m=>m[0]===n)[2]}`).join("\n")+"\n\nPRIMORD Build Lab v22 • criado por Espindula";
 }
 function showSummary(){
  if(!selected.length)return;

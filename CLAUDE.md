@@ -1,6 +1,7 @@
-# The Isle Evrima — Build Lab
+# PRIMORD Build Lab — The Isle Evrima
 
 Planejador de builds de mutações para o jogo The Isle: Evrima, por Gabriel Espindula (DVLA).
+Nome e visual seguem o PRIMORD (paleta vinho/vermelho/dourado); manter o crédito "Criado por Espindula".
 Responda sempre em português do Brasil.
 
 - Um único arquivo: `index.html` (HTML + CSS + JS). Sem servidor, sem login.

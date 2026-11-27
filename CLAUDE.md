@@ -17,7 +17,7 @@ Responda sempre em português do Brasil.
 
 ## Mapa do `index.html` (~1000 linhas — use grep, não leia tudo)
 - `<style>` no topo · telas: `#pickerView` (grade de fotos, 1º passo após o login), `#editorView`, `#summaryView`, `#myBuildsView` (troca via `showView`)
-- Dados: `DATA` (espécies), `SPECIES_IMG` (nome de arquivo do theisle.info ou URL completa), `PROVISIONAL` (selo "Dados provisórios"), `LORE`, `CURATED`, `INCOMPATIBLE`, `NEVER`, listas `WATER_SP/NIGHT_SP/AGILE_SP/SPRINT_SP`
+- Dados: `DATA` (espécies), `SPECIES_IMG` (nome de arquivo do theisle.info, URL completa ou `img/...` local; a foto do Oviraptor fica em `img/`), `PROVISIONAL` (selo "Dados provisórios"), `LORE`, `CURATED`, `INCOMPATIBLE`, `NEVER`, listas `WATER_SP/NIGHT_SP/AGILE_SP/SPRINT_SP`
 - Perfis/modelos de build: `MODE_NAMES`, `presetProfile`, `distribution`, `blendProfile`, `applyModels`, `toggleModel`
 - Recomendação: `scoreMutation`, `isCompatible`, `allowed`, `ranked`, `recommendation`, `render`, `updateScore`
 - Visual do dino: `dinoShape`, `sceneSVG`, `drawStage` · resumo: `summaryText`, `showSummary`

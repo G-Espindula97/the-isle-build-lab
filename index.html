@@ -512,7 +512,7 @@ function dinoShape(sh,f){
  }
  return g;
 }
-const SPECIES_IMG={Oviraptor:'https://static.wikia.nocookie.net/isle/images/b/b6/The_isle_oviraptor_new_2020.jpeg/revision/latest/scale-to-width-down/1200?cb=20200825030814',Allosaurus:'allo.jpg',Austroraptor:'austro.webp',Beipiaosaurus:'Beipiaosaurus.jpg',Carnotaurus:'The_isle_carnotaurus_new_2020.webp',Ceratosaurus:'Ceratosaurus_The_Isle.webp',Deinosuchus:'deinosucus.jpg',Dilophosaurus:'Dilophosaurus.webp',Herrerasaurus:'Herrerasaurus.webp',Omniraptor:'omniraptor.webp',Pteranodon:'pteranodon.webp',Troodon:'Troodon_The_Isle.webp',Tyrannosaurus:'Tyrannosaurus.webp',Diabloceratops:'diablo.png',Dryosaurus:'dryosaurus.webp',Gallimimus:'Gallimimus.webp',Hypsilophodon:'Hypsilophodon_The_Isle.webp',Kentrosaurus:'The_isle_kentrosaurus.webp',Maiasaura:'mai.png',Pachycephalosaurus:'Pachycephalosaurus.webp',Stegosaurus:'The_isle_stegosaurus_new_2020.webp',Tenontosaurus:'Tenontosaurus.webp',Triceratops:'triceratops.png'};
+const SPECIES_IMG={Oviraptor:'img/oviraptor.webp',Allosaurus:'allo.jpg',Austroraptor:'austro.webp',Beipiaosaurus:'Beipiaosaurus.jpg',Carnotaurus:'The_isle_carnotaurus_new_2020.webp',Ceratosaurus:'Ceratosaurus_The_Isle.webp',Deinosuchus:'deinosucus.jpg',Dilophosaurus:'Dilophosaurus.webp',Herrerasaurus:'Herrerasaurus.webp',Omniraptor:'omniraptor.webp',Pteranodon:'pteranodon.webp',Troodon:'Troodon_The_Isle.webp',Tyrannosaurus:'Tyrannosaurus.webp',Diabloceratops:'diablo.png',Dryosaurus:'dryosaurus.webp',Gallimimus:'Gallimimus.webp',Hypsilophodon:'Hypsilophodon_The_Isle.webp',Kentrosaurus:'The_isle_kentrosaurus.webp',Maiasaura:'mai.png',Pachycephalosaurus:'Pachycephalosaurus.webp',Stegosaurus:'The_isle_stegosaurus_new_2020.webp',Tenontosaurus:'Tenontosaurus.webp',Triceratops:'triceratops.png'};
 const PROVISIONAL=["Oviraptor"];
 const LORE={
 Oviraptor:['O Ladrão de Ninhos','Chegou no patch 0.22.157. Fareja ninhos e filhotes de longe, carrega ovos nas garras sem deixar de atacar e responde com garradas que causam sangramento. Forrageia e cava como o Gallimimus e anda em bandos de até 12. Números provisórios: os guias ainda não publicaram os dados oficiais.','Furtivo e oportunista','Roubo de ovos e garras que sangram'],
@@ -532,7 +532,7 @@ const DATA_MAX={len:0,wt:0,spd:0};
 function sceneSVG(u){
  const s=sp(),d=DATA[s[0]];if(!d)return''; const [L,W,S,sh,f]=d, lore=LORE[s[0]]||DEFAULT_LORE,realImg=SPECIES_IMG[s[0]];
  const col={"Carnívoro":"#d98a63","Herbívoro":"#a8cf78","Onívoro":"#82b9d6"}[s[1]]||'#a8cf78';
- return `<div class="field-dossier"><div class="dossier-art"><div class="dossier-kicker">ARQUIVO DE CAMPO • EVRIMA 0.22+</div><img class="dino-real-art" src="${/^https?:/.test(realImg)?realImg:"https://www.theisle.info/"+realImg}" referrerpolicy="no-referrer" alt="${s[0]}" onerror="this.style.opacity='0'"><div class="dossier-stamp">ELDER PRIME<br><b>87,5%</b></div></div><div class="dossier-copy"><div class="dossier-type">${s[1]} • ${s[2]}</div><h3>${s[0]}</h3><h4>${lore[0]}</h4><p>${lore[1]}</p><div class="dossier-tags"><span>${lore[2]}</span><span>${lore[3]}</span></div><div class="dossier-stats"><div><small>Peso</small><b>${W.toLocaleString('pt-BR')} kg</b></div><div><small>Comprimento</small><b>${L.toLocaleString('pt-BR')} m</b></div><div><small>Velocidade</small><b>${S.toLocaleString('pt-BR')} km/h</b></div></div></div></div>`;
+ return `<div class="field-dossier"><div class="dossier-art"><div class="dossier-kicker">ARQUIVO DE CAMPO • EVRIMA 0.22+</div><img class="dino-real-art" src="${/^(https?:|img\/)/.test(realImg)?realImg:"https://www.theisle.info/"+realImg}" referrerpolicy="no-referrer" alt="${s[0]}" onerror="this.style.opacity='0'"><div class="dossier-stamp">ELDER PRIME<br><b>87,5%</b></div></div><div class="dossier-copy"><div class="dossier-type">${s[1]} • ${s[2]}</div><h3>${s[0]}</h3><h4>${lore[0]}</h4><p>${lore[1]}</p><div class="dossier-tags"><span>${lore[2]}</span><span>${lore[3]}</span></div><div class="dossier-stats"><div><small>Peso</small><b>${W.toLocaleString('pt-BR')} kg</b></div><div><small>Comprimento</small><b>${L.toLocaleString('pt-BR')} m</b></div><div><small>Velocidade</small><b>${S.toLocaleString('pt-BR')} km/h</b></div></div></div></div>`;
 }
 let lastSp=null;
 function drawStage(){
@@ -1057,7 +1057,7 @@ updateDinoList();
 applyPreset('recommended');
 initAuth();
 /* ===== Seleção de dino por fotos ===== */
-function pImg(n){const r=SPECIES_IMG[n];return !r?'':/^https?:/.test(r)?r:'https://www.theisle.info/'+r}
+function pImg(n){const r=SPECIES_IMG[n];return !r?'':/^(https?:|img\/)/.test(r)?r:'https://www.theisle.info/'+r}
 let pickDiet='all';
 function renderPicker(){
  const list=species.map((s,i)=>({s,i})).filter(x=>pickDiet==='all'||x.s[1]===pickDiet).sort((a,b)=>a.s[0].localeCompare(b.s[0]));

@@ -160,6 +160,33 @@ footer.site{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);di
 /* PRIMORD: botoes e opcoes selecionadas em degrade vermelho */
 .btn.primary,.fab-summary,.preset-grid .btn.active,.slots button.active,.filters button.active,.type-filters button.active{background:linear-gradient(180deg,var(--red1),var(--red2));border-color:var(--red1);color:#FFF5F5}
 .preset-grid .btn.active small{color:#FFF5F5}
+
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.steps span{padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em}
+.steps span.on{background:linear-gradient(180deg,var(--red1),var(--red2));border-color:var(--red1);color:#FFF5F5}
+.steps span.done{color:var(--gold);border-color:rgba(254,183,0,.4)}
+.pick-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pick-head h2{margin:0}
+#pickFilters{display:flex;flex-wrap:wrap;gap:6px}#pickFilters button{grid-column:auto;width:auto;padding:8px 14px}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pick-card{position:relative;display:block;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);cursor:pointer;text-align:left;color:var(--txt);transition:transform .15s,border-color .15s,box-shadow .15s}
+.pick-card:hover,.pick-card:focus-visible{transform:translateY(-3px);border-color:var(--red1);box-shadow:0 10px 24px rgba(207,15,39,.25);outline:none}
+.pick-img{aspect-ratio:16/9;background:radial-gradient(circle at 50% 40%,#2a1118,#0D0608);display:grid;place-items:center;position:relative;overflow:hidden}
+.pick-img img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.pick-card:hover .pick-img img{transform:scale(1.04)}
+.pick-img .ini{position:absolute;font-size:56px;font-weight:900;color:#38171F;z-index:0}
+.pick-img img{position:relative;z-index:1}
+.pick-txt{padding:10px 12px 12px;background:linear-gradient(180deg,rgba(13,6,8,0),#0D0608 30%)}
+.pick-txt b{display:block;font-size:15px}
+.pick-txt small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.3}
+.pick-diet{position:absolute;top:8px;left:8px;z-index:2;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(10,4,6,.8);border:1px solid var(--line)}
+.pick-prov{position:absolute;top:8px;right:8px;z-index:2;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;color:var(--gold);background:rgba(10,4,6,.85);border:1px solid rgba(254,183,0,.45)}
+.chosen{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:6px}
+.chosen .thumb{width:96px;height:54px;border-radius:10px;overflow:hidden;flex:none;background:#12080B;display:grid;place-items:center;font-weight:900;font-size:26px;color:#38171F;position:relative}
+.chosen .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.chosen b{display:block;font-size:16px}.chosen small{color:var(--muted);font-size:12px}
+.chosen .btn{margin-left:auto;padding:8px 10px;font-size:12px;white-space:nowrap}
+@media(max-width:600px){.pick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pick-txt{padding:8px 9px 10px}.pick-txt b{font-size:13.5px}.pick-txt small{font-size:10.5px}.pick-diet,.pick-prov{font-size:8.5px;padding:2px 6px;top:6px}.pick-diet{left:6px}.pick-prov{right:6px}}
 .badge.prov{color:var(--gold);border-color:rgba(254,183,0,.45);background:rgba(254,183,0,.1)}.badge[hidden]{display:none}
 </style></head><body>
 <div class="login" id="login"><div class="panel login-card"><div class="logo">🦖</div><div class="eyebrow">The Isle: Evrima</div><h1><span class="brand">PRIMORD</span> Build Lab</h1><p>Digite seu nick para entrar e guardar suas builds.</p><input id="nickInput" maxlength="20" placeholder="Seu nick" autocomplete="off" aria-label="Seu nick"><div class="login-err" id="loginErr" role="alert"></div><button class="btn primary" id="loginBtn">Entrar</button><div class="login-note">Sem senha e sem cadastro: o nick e as builds ficam salvos só neste navegador. Nada é enviado a servidores.</div></div></div>
@@ -178,10 +205,18 @@ footer.site{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);di
 </div>
 <main>
 <header class="hero"><div><div class="eyebrow">The Isle: Evrima</div><h1><span class="brand">PRIMORD</span> Build Lab</h1><p>Monte sua build, compare estilos e consulte os dados precisos do auge (Elder Prime • 87,5%).</p></div><div class="hero-r"><div class="version">23 espécies • 5 modelos • Elder Prime (87,5%)</div><div class="userbar" id="userBar" hidden>Jogador: <b id="userName"></b><button class="btn" id="myBuildsBtn">★ Minhas builds (<span id="mbCount">0</span>)</button><button class="btn" id="logoutBtn">Sair</button></div></div></header>
+<section class="panel" id="pickerView" hidden>
+ <div class="steps"><span class="on">1 · Dinossauro</span><span>2 · Build e mutações</span><span>3 · Resumo</span></div>
+ <div class="pick-head"><h2>Escolha seu dinossauro</h2>
+  <div class="type-filters" id="pickFilters"><button class="active" data-type="all">Todos</button><button data-type="Carnívoro">Carnívoros</button><button data-type="Herbívoro">Herbívoros</button><button data-type="Onívoro">Onívoros</button></div>
+ </div>
+ <div class="pick-grid" id="pickGrid"></div>
+</section>
 <div class="layout" id="editorView">
 <aside class="panel">
-<h2>Seu dinossauro</h2>
-<div class="field"><label>Filtrar por dieta</label>
+<div class="steps"><span class="done">✓ Dinossauro</span><span class="on">2 · Build e mutações</span><span>3 · Resumo</span></div>
+<div class="chosen" id="chosenCard"></div>
+<div class="field" style="display:none"><label>Filtrar por dieta</label>
  <div class="type-filters" id="typeFilters">
   <button class="active" data-type="all">Todos</button>
   <button data-type="Carnívoro">Carnívoros</button>
@@ -189,7 +224,7 @@ footer.site{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);di
   <button data-type="Onívoro">Onívoros</button>
  </div>
 </div>
-<div class="field"><label for="dino">Espécie</label><select id="dino"></select></div>
+<div class="field" style="display:none"><label for="dino">Espécie</label><select id="dino"></select></div>
 <div class="field"><label>Slots disponíveis</label><div class="slots" id="slots"><button class="active" data-n="4">4</button><button data-n="8">8</button><button data-n="12">12</button><button data-n="16">16</button></div></div>
 <h2 style="margin-top:20px">Modelos de build</h2>
 <p class="standard-note">Escolha um modelo pronto ou combine até 3. Com 2 ou 3 marcados, você define qual priorizar.</p>
@@ -704,14 +739,14 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const bKey=()=>"isle_builds:"+nick.toLowerCase();
 function getBuilds(){try{const a=JSON.parse(store.get(bKey())||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function putBuilds(a){store.set(bKey(),JSON.stringify(a))}
-function showView(v){const ids={editor:"#editorView",summary:"#summaryView",mybuilds:"#myBuildsView"};for(const k in ids)$(ids[k]).hidden=k!==v;window.scrollTo(0,0)}
+function showView(v){const ids={picker:"#pickerView",editor:"#editorView",summary:"#summaryView",mybuilds:"#myBuildsView"};for(const k in ids)$(ids[k]).hidden=k!==v;window.scrollTo(0,0)}
 function updateUserBar(){$("#userName").textContent=nick;$("#mbCount").textContent=getBuilds().length}
 function doLogin(){
  const v=$("#nickInput").value.trim().replace(/\s+/g," "),err=$("#loginErr");
  if(v.length<2||v.length>20){err.textContent="Use entre 2 e 20 caracteres.";return}
  if(!/^[\p{L}\p{N} _.\-\[\]()]+$/u.test(v)){err.textContent="Use apenas letras, números, espaço e _ . - ( ) [ ].";return}
  err.textContent="";nick=v;store.set("isle_nick",v);
- $("#login").hidden=true;$("#userBar").hidden=false;updateUserBar();showView("editor");
+ $("#login").hidden=true;$("#userBar").hidden=false;updateUserBar();showView("picker");
  const fab=$("#fabSummary");if(fab)fab.style.display="";
  if(!dino.options.length)updateDinoList();else render();
 }
@@ -1021,5 +1056,19 @@ $("#mbCompare").onclick=openCompare;
 updateDinoList();
 applyPreset('recommended');
 initAuth();
+/* ===== Seleção de dino por fotos ===== */
+function pImg(n){const r=SPECIES_IMG[n];return !r?'':/^https?:/.test(r)?r:'https://www.theisle.info/'+r}
+let pickDiet='all';
+function renderPicker(){
+ const list=species.map((s,i)=>({s,i})).filter(x=>pickDiet==='all'||x.s[1]===pickDiet).sort((a,b)=>a.s[0].localeCompare(b.s[0]));
+ $("#pickGrid").innerHTML=list.map(({s,i})=>'<button class="pick-card" data-i="'+i+'"><div class="pick-img"><span class="ini">'+s[0][0]+'</span>'+(pImg(s[0])?'<img src="'+pImg(s[0])+'" alt="'+s[0]+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<span class="pick-diet">'+s[1]+'</span>'+(PROVISIONAL.includes(s[0])?'<span class="pick-prov">⚠ Provisório</span>':'')+'</div><div class="pick-txt"><b>'+s[0]+'</b><small>'+s[2]+'</small></div></button>').join('');
+ document.querySelectorAll('#pickGrid .pick-card').forEach(b=>b.onclick=()=>pickDino(+b.dataset.i));
+}
+document.querySelectorAll('#pickFilters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#pickFilters button').forEach(x=>x.classList.toggle('active',x===b));pickDiet=b.dataset.type;renderPicker()});
+function pickDino(i){currentDiet='all';document.querySelectorAll('#typeFilters button').forEach(x=>x.classList.toggle('active',x.dataset.type==='all'));updateDinoList();dino.value=i;applyModels();showView('editor')}
+function updateChosen(){const s=sp();if(!s)return;const u=pImg(s[0]);$("#chosenCard").innerHTML='<div class="thumb">'+s[0][0]+(u?'<img src="'+u+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</div><div><b>'+s[0]+'</b><small>'+s[1]+' • '+s[2]+'</small></div><button class="btn" id="changeDino">↺ Trocar</button>';$("#changeDino").onclick=()=>showView('picker')}
+const _render=render;render=function(){_render.apply(this,arguments);updateChosen()};
+renderPicker();updateChosen();
+if(nick)showView('picker');
 </script>
 <script>document.getElementById("privacyClear").addEventListener("click",function(){if(!confirm("Apagar o nick e todas as builds salvas neste navegador? Isso não pode ser desfeito."))return;try{Object.keys(localStorage).filter(function(k){return k.indexOf("isle_")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}location.reload()});</script></body></html>

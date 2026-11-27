@@ -16,9 +16,10 @@ Responda sempre em português do Brasil.
 - Projeto de fã, sem afiliação com The Isle / Afterthought — manter esse aviso.
 
 ## Mapa do `index.html` (~1000 linhas — use grep, não leia tudo)
-- `<style>` no topo · telas: `#editorView`, `#summaryView`, `#myBuildsView` (troca via `showView`)
-- Dados: `DATA` (espécies), `SPECIES_IMG`, `LORE`, `CURATED`, `INCOMPATIBLE`, `NEVER`, listas `WATER_SP/NIGHT_SP/AGILE_SP/SPRINT_SP`
+- `<style>` no topo · telas: `#pickerView` (grade de fotos, 1º passo após o login), `#editorView`, `#summaryView`, `#myBuildsView` (troca via `showView`)
+- Dados: `DATA` (espécies), `SPECIES_IMG` (nome de arquivo do theisle.info ou URL completa), `PROVISIONAL` (selo "Dados provisórios"), `LORE`, `CURATED`, `INCOMPATIBLE`, `NEVER`, listas `WATER_SP/NIGHT_SP/AGILE_SP/SPRINT_SP`
 - Perfis/modelos de build: `MODE_NAMES`, `presetProfile`, `distribution`, `blendProfile`, `applyModels`, `toggleModel`
 - Recomendação: `scoreMutation`, `isCompatible`, `allowed`, `ranked`, `recommendation`, `render`, `updateScore`
 - Visual do dino: `dinoShape`, `sceneSVG`, `drawStage` · resumo: `summaryText`, `showSummary`
 - Login + Minhas builds (bloco `/* ===== Login + Minhas builds ===== */`): `doLogin`, `getBuilds/putBuilds`, `saveNew`, `loadBuild`, `renderMyBuilds`
+- Seleção por fotos (bloco `/* ===== Seleção de dino por fotos ===== */` no fim do script): `renderPicker`, `pickDino`, `updateChosen` (card do dino escolhido no editor; o `<select id="dino">` fica escondido)

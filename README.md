@@ -3,7 +3,7 @@
 Planejador de builds de mutações para **The Isle: Evrima**.  
 Gratuito, sem cadastro, funciona direto no navegador.
 
-🔗 **[Acessar o PRIMORD Build Lab](https://the-isle-build-lab.netlify.app)**
+🔗 **[Acessar o PRIMORD Build Lab](https://g-espindula97.github.io/the-isle-build-lab/)**
 
 ---
 
